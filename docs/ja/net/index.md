@@ -4,7 +4,7 @@ OurTaikoNet は OurTaiko のサイト兼バックエンドです（[net.ourtaiko
 
 ここで説明するのは **バージョン 2** の API で、`https://net.ourtaiko.org/api/v2` 以下にあります。左のサイドバーに全オペレーションを分類ごとに並べています。各オペレーションの説明文は仕様書と同じ英語です。
 
-- 仕様書（OpenAPI 3.1）：[net.yaml](/openapi/net.yaml)、[net.json](/openapi/net.json)
+- 仕様書（OpenAPI 3.1）。サーバー自身が配信しており、常に稼働中の版と一致します：[openapi.json](https://net.ourtaiko.org/api/v2/openapi.json)、[openapi.yaml](https://net.ourtaiko.org/api/v2/openapi.yaml)
 - 中国本土向けアドレス：`https://otnet.sakura-bot.cn/api/v2`（同じサイトです）
 - バージョン 1（`/api/v1/`）は公開済みの旧バージョンのゲームのためだけに残しています。ここでは説明しません。新しく使わないでください
 

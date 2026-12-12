@@ -1,6 +1,6 @@
 // What the API reference is built from: the copy of OurTaikoNet's OpenAPI document
 // (scripts/sync-openapi.mjs) and the order its sections are listed in.
-import spec from '../public/openapi/net.json' with { type: 'json' }
+import spec from './openapi/net.json' with { type: 'json' }
 
 export { spec }
 

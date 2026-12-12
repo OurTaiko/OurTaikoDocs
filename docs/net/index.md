@@ -4,7 +4,7 @@ OurTaikoNet 是 OurTaiko 的网站和后端服务（[net.ourtaiko.org](https://n
 
 这里是它的**第 2 版接口**，地址前缀 `https://net.ourtaiko.org/api/v2`。左侧按分类列出了每一个接口；接口本身的说明是英文的，与规范文件一致。
 
-- 规范文件（OpenAPI 3.1）：[net.yaml](/openapi/net.yaml)、[net.json](/openapi/net.json)
+- 规范文件（OpenAPI 3.1），由服务器直接提供，始终与线上一致：[openapi.json](https://net.ourtaiko.org/api/v2/openapi.json)、[openapi.yaml](https://net.ourtaiko.org/api/v2/openapi.yaml)
 - 大陆地址：`https://otnet.sakura-bot.cn/api/v2`，是同一个站点
 - 第 1 版（`/api/v1/`）只为已发布的旧版游戏保留，不在这里说明，也不要再基于它开发
 
