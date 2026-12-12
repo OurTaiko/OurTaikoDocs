@@ -1,0 +1,17 @@
+{
+  "name": "ourtaiko-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "sync:openapi": "node scripts/sync-openapi.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "vitepress-openapi": "0.2.23",
+    "vue": "^3.5.47",
+    "yaml": "^2.9.1"
+  }
+}
