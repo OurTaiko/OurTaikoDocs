@@ -37,3 +37,9 @@ together.
 
 Each operation's page is `…/net/api/<operationId>`, so an `operationId` is an address: renaming
 one breaks links to it.
+
+## Publishing
+
+A push to `main` builds the site and publishes it to GitHub Pages at
+<https://docs.ourtaiko.org> (`.github/workflows/deploy.yml`). The address is set in the
+repository's Pages settings, not by a `CNAME` file.
