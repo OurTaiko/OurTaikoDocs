@@ -2,7 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import { theme, useOpenapi } from 'vitepress-openapi/client'
 import 'vitepress-openapi/dist/style.css'
-import spec from '../../public/openapi/net.json' with { type: 'json' }
+import spec from '../openapi/net.json' with { type: 'json' }
 import ApiOperation from './ApiOperation.vue'
 import './custom.css'
 

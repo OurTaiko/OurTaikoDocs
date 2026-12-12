@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
+    "dev": "node scripts/sync-openapi.mjs --keep && vitepress dev docs",
+    "build": "node scripts/sync-openapi.mjs && vitepress build docs",
     "preview": "vitepress preview docs",
     "sync:openapi": "node scripts/sync-openapi.mjs"
   },

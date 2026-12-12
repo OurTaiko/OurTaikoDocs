@@ -1,9 +1,12 @@
-# Builds the site and publishes it to GitHub Pages (docs.ourtaiko.org) on every push to main.
+# Builds the site and publishes it to GitHub Pages (docs.ourtaiko.org) on every push to main, and
+# daily so the API pages follow the OpenAPI document net.ourtaiko.org serves.
 name: Deploy
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:
