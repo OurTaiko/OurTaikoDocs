@@ -455,9 +455,7 @@
           },
           "verdict": {
             "type": "integer",
-            "description": "0 failed",
-            "1–3 red": null,
-            "4–6 gold.": null
+            "description": "0 failed, 1–3 red, 4–6 gold."
           },
           "dan": {
             "type": [
@@ -3459,19 +3457,19 @@
               },
               "maxWidth": {
                 "type": "integer",
-                "description": 1280
+                "description": "The widest the stored movie is, in pixels; a wider one is scaled down."
               },
               "maxHeight": {
                 "type": "integer",
-                "description": 720
+                "description": "The tallest the stored movie is, in pixels."
               },
               "maxFps": {
                 "type": "integer",
-                "description": 60
+                "description": "The most frames a second the stored movie has."
               },
               "maxKbps": {
                 "type": "integer",
-                "description": 7500
+                "description": "The stored movie's highest bitrate, in kbit/s."
               },
               "audio": {
                 "type": "boolean",
@@ -3707,16 +3705,14 @@
                   "integer",
                   "null"
                 ],
-                "description": "An effect part cut for a player's plate",
-                "or none.": null
+                "description": "An effect part cut for a player's plate, or none."
               },
               "icon": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "description": "An icon part cut for a player's plate",
-                "or none.": null
+                "description": "An icon part cut for a player's plate, or none."
               }
             }
           },
@@ -3825,8 +3821,7 @@
               },
               "ownerName": {
                 "type": "string",
-                "description": "Its maker's nickname as the site keeps it; empty without a maker",
-                "or one never seen.": null
+                "description": "Its maker's nickname as the site keeps it; empty without a maker, or one never seen."
               },
               "pending": {
                 "type": "boolean",
@@ -4566,14 +4561,12 @@
               "from": {
                 "type": "string",
                 "format": "date-time",
-                "description": "The period's start (inclusive",
-                "UTC).": null
+                "description": "The period's start (inclusive, UTC)."
               },
               "to": {
                 "type": "string",
                 "format": "date-time",
-                "description": "The period's end (exclusive",
-                "UTC).": null
+                "description": "The period's end (exclusive, UTC)."
               },
               "plays": {
                 "type": "integer",
@@ -4620,8 +4613,7 @@
           },
           "site": {
             "type": "string",
-            "description": "The address of the source's pages on the website",
-            "for links.": null
+            "description": "The address of the source's pages on the website, for links."
           }
         }
       },
@@ -4641,8 +4633,7 @@
             "properties": {
               "plays": {
                 "type": "integer",
-                "description": "Plays on published charts",
-                "all sources.": null
+                "description": "Plays on published charts, all sources."
               },
               "levels": {
                 "type": "array",
@@ -5001,8 +4992,8 @@
             "description": "The answer's `X-Request-ID`; quote it when reporting a problem."
           },
           "validationVersion": {
-            "type": "integer",
-            "description": "On a source's routes, the version of the TJA rules the server judges uploads by."
+            "type": "string",
+            "description": "On a source's routes, the version of the TJA rules the server judges uploads by (as `GET /sources/{source}/upload-rules` gives it)."
           }
         },
         "additionalProperties": true
@@ -6116,8 +6107,7 @@
           },
           "side": {
             "type": "string",
-            "description": "The side of the difficulty played",
-            "as the source's chart gives it.": null
+            "description": "The side of the difficulty played, as the source's chart gives it."
           },
           "good": {
             "type": "integer",
@@ -6638,8 +6628,7 @@
           },
           "obtain": {
             "type": "string",
-            "description": "How the title is obtained",
-            "in the title managers' words; set when a title is made public.": null
+            "description": "How the title is obtained, in the title managers' words; set when a title is made public."
           },
           "style": {
             "type": "string",
@@ -6724,8 +6713,7 @@
         "properties": {
           "id": {
             "type": "integer",
-            "description": "The part's number",
-            "which a request picks it by.": null
+            "description": "The part's number, which a request picks it by."
           },
           "type": {
             "type": "string",
@@ -11159,8 +11147,7 @@
                 "properties": {
                   "blocked": {
                     "type": "boolean",
-                    "description": "True to block the peer",
-                    "false to unblock.": null
+                    "description": "True to block the peer, false to unblock."
                   }
                 }
               }
@@ -12940,6 +12927,9 @@
               }
             }
           },
+          "206": {
+            "description": "Part of the file, to a request with a `Range` header."
+          },
           "302": {
             "description": "The file is on the CDN",
             "headers": {
@@ -12951,6 +12941,9 @@
                 }
               }
             }
+          },
+          "304": {
+            "description": "Not changed, to a request with `If-None-Match` naming the `ETag` an earlier answer gave."
           },
           "404": {
             "description": "`CHART_NOT_FOUND`, `RESOURCE_NOT_FOUND` (a song registered without files)",
@@ -13006,6 +12999,9 @@
               }
             }
           },
+          "206": {
+            "description": "Part of the file, to a request with a `Range` header."
+          },
           "302": {
             "description": "The file is on the CDN",
             "headers": {
@@ -13017,6 +13013,9 @@
                 }
               }
             }
+          },
+          "304": {
+            "description": "Not changed, to a request with `If-None-Match` naming the `ETag` an earlier answer gave."
           },
           "404": {
             "description": "`CHART_NOT_FOUND`, `RESOURCE_NOT_FOUND` (a song registered without files)",
@@ -13066,6 +13065,9 @@
               }
             }
           },
+          "206": {
+            "description": "Part of the file, to a request with a `Range` header."
+          },
           "302": {
             "description": "The file is on the CDN",
             "headers": {
@@ -13077,6 +13079,9 @@
                 }
               }
             }
+          },
+          "304": {
+            "description": "Not changed, to a request with `If-None-Match` naming the `ETag` an earlier answer gave."
           },
           "404": {
             "description": "`CHART_NOT_FOUND`, `RESOURCE_NOT_FOUND` (no clip yet, or a song without files)",
@@ -13126,6 +13131,9 @@
               }
             }
           },
+          "206": {
+            "description": "Part of the file, to a request with a `Range` header."
+          },
           "302": {
             "description": "The file is on the CDN",
             "headers": {
@@ -13137,6 +13145,9 @@
                 }
               }
             }
+          },
+          "304": {
+            "description": "Not changed, to a request with `If-None-Match` naming the `ETag` an earlier answer gave."
           },
           "404": {
             "description": "`CHART_NOT_FOUND`, `RESOURCE_NOT_FOUND` (the chart has no movie)",
@@ -13336,6 +13347,9 @@
               }
             }
           },
+          "206": {
+            "description": "Part of the file, to a request with a `Range` header."
+          },
           "302": {
             "description": "The file is on the CDN",
             "headers": {
@@ -13347,6 +13361,9 @@
                 }
               }
             }
+          },
+          "304": {
+            "description": "Not changed, to a request with `If-None-Match` naming the `ETag` an earlier answer gave."
           },
           "404": {
             "description": "`CHART_NOT_FOUND`, `RESOURCE_NOT_FOUND` (the chart has no background image)",
@@ -13395,6 +13412,9 @@
               }
             }
           },
+          "206": {
+            "description": "Part of the file, to a request with a `Range` header."
+          },
           "302": {
             "description": "The file is on the CDN",
             "headers": {
@@ -13406,6 +13426,9 @@
                 }
               }
             }
+          },
+          "304": {
+            "description": "Not changed, to a request with `If-None-Match` naming the `ETag` an earlier answer gave."
           },
           "404": {
             "description": "`CHART_NOT_FOUND`, `RESOURCE_NOT_FOUND` (the chart has no lyric file)",

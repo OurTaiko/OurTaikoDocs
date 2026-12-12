@@ -9,7 +9,7 @@ This is **version 2** of its API, under `https://net.ourtaiko.org/api/v2`. The s
 - Version 1 (`/api/v1/`) is kept only for released games. It is not described here; do not build on it
 
 ::: warning First edition
-The list of routes was checked against the backend's code one by one, and a test keeps the two the same. For about 75 read routes that need no sign-in, the fields were compared with live answers. For routes that need sign-in and for every write, the parameters, fields and error codes were written from the handler and have not each been tried. Please report what does not match.
+The list of routes was checked against the backend's code one by one, and a test keeps the two the same. For about 75 read routes that need no sign-in, the fields were compared with live answers. The backend's tests also compare every answer they get with this document (status, fields, types, enums), for 159 of the 174 operations, routes that need sign-in and writes included. What a route takes (parameters, request bodies) and its limits were written from the handler and are not checked. Please report what does not match.
 :::
 
 ## Sources
