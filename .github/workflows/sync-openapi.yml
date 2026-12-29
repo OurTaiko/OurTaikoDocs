@@ -1,0 +1,43 @@
+# Keeps the committed copy of OurTaikoNet's OpenAPI document the same as the one net.ourtaiko.org
+# serves. A change is committed to main, and Cloudflare Pages builds and publishes every push to
+# main (docs.ourtaiko.org). Without a change there is no commit and no build. Run it by hand to
+# pick up a backend release sooner.
+name: Sync OpenAPI
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-openapi
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm sync:openapi
+      - name: Commit the document if it changed
+        run: |
+          git add docs/.vitepress/openapi/net.json
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: 同步 net.ourtaiko.org 的接口规范'
+          git push origin HEAD:main
