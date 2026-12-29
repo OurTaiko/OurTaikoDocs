@@ -2,27 +2,22 @@
 //
 // The document is generated in the backend's repository (OurTaikoNet/contracts/openapi.yaml) from
 // the code it describes, and the server serves the deployed version at
-// https://net.ourtaiko.org/api/v2/openapi.json. This site is built from that, so it always
-// describes what is live. The fetched copy is written to
+// https://net.ourtaiko.org/api/v2/openapi.json. The fetched copy is written to
 //
-//   docs/.vitepress/openapi/net.json   (not committed; the pages import it)
+//   docs/.vitepress/openapi/net.json   (committed; the pages import it)
 //
-// `pnpm build` and `pnpm dev` run this first.
+// .github/workflows/sync-openapi.yml runs this every day and commits a change, which publishes it.
 //
-// Usage: node scripts/sync-openapi.mjs [--keep] [source]
-// The source is a URL or a file (.json or .yaml), from the argument, $OPENAPI_SRC, or the live
-// server. With --keep, a failed fetch keeps an existing copy (with a warning) instead of failing,
-// so `pnpm dev` works offline.
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+// Usage: pnpm sync:openapi [source]
+// The source is a URL or a file (.json or .yaml); the live server by default.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
 
 const live = 'https://net.ourtaiko.org/api/v2/openapi.json'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const args = process.argv.slice(2)
-const keep = args.includes('--keep')
-const source = args.find((a) => !a.startsWith('--')) ?? process.env.OPENAPI_SRC ?? live
+const source = process.argv[2] ?? live
 const target = resolve(root, 'docs/.vitepress/openapi/net.json')
 
 async function read(source) {
@@ -49,15 +44,9 @@ function check(spec) {
   return seen.size
 }
 
-let spec
-try {
-  // YAML is a superset of JSON, so one parser reads either; it also keeps the key order.
-  spec = parse(await read(source))
-  const count = check(spec)
-  mkdirSync(dirname(target), { recursive: true })
-  writeFileSync(target, JSON.stringify(spec, null, 2) + '\n')
-  console.log(`${source}\n  -> ${count} operations, version ${spec.info?.version}`)
-} catch (err) {
-  if (!keep || !existsSync(target)) throw err
-  console.warn(`warning: ${err.message}\n  keeping the existing ${target}`)
-}
+// YAML is a superset of JSON, so one parser reads either; it also keeps the key order.
+const spec = parse(await read(source))
+const count = check(spec)
+mkdirSync(dirname(target), { recursive: true })
+writeFileSync(target, JSON.stringify(spec, null, 2) + '\n')
+console.log(`${source}\n  -> ${count} operations, version ${spec.info?.version}`)
