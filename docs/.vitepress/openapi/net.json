@@ -8,7 +8,7 @@
       "name": "Documentation only; the service's terms apply to its use",
       "url": "https://net.ourtaiko.org/"
     },
-    "description": "OurTaikoNet is the site and service behind OurTaiko: two song sources (`fanmade`, charts\nplayers upload, and `official`), players' scores and replays, dan courses, playlists, titles,\nnameplates, the 3D Don, and the routes the game (OurTaikoPlay) uses.\n\nThis document describes **version 2**, under `https://net.ourtaiko.org/api/v2`. Version 1\nexists only for released games and is not described.\n\n## Sources\n\nMost of the API belongs to a song source and is under `/sources/{source}/…`, with `{source}`\none of `fanmade` or `official` (`GET /sources` lists them). The two answer the same routes\nwith their own charts, scores and playlists. Everything else — players, dan courses, titles,\nnameplates, chats, announcements — is the whole site's and has no source in its path.\n\n## Files\n\nThe API never serves a chart's audio, a cover or an avatar itself, and never gives a full\naddress for one. A field whose name ends in `Path` (`songCoverPath`, `avatarPath`, …) is a\npath under the **distribution root**. Ask `GET /distribution/source` once for the root to\nread from (`baseUrl`, a mirror for visitors in mainland China) and join the two; if that\nfails, retry the same path on `canonicalBaseUrl`. A published file is never replaced in\nplace: a changed file has a new path, so files may be cached forever.\n\n## Reading without signing in\n\nEvery `GET` marked as needing no sign-in can be called by anyone. Only a few catalogs the\ngame and other sites show players with (titles, nameplates, the Don) answer with\n`Access-Control-Allow-Origin: *`; the rest of the API sends no CORS headers, so a page on\nanother site cannot read it from a browser. Call it from a server, a script or an app.\n\n## Signing in\n\nThere are two ways to be a player, and each works on its own set of routes.\n\n**The website's session** (`session`) is a cookie, `ourtaiko_net_session`, opened by sending\nthe browser to `GET /auth/sso/login`; the OurTaiko account center signs the player in and\nsends the browser back. It lasts 7 days. A write (anything but `GET`/`HEAD`) with a session\nmust also:\n\n- send an `Origin` header equal to the site's own address, or it is refused with 403\n  `ORIGIN_INVALID` — in practice only the site's own pages can write with a session;\n- send the header `X-CSRF-Token` with the `csrfToken` that `GET /me` gives, or it is refused\n  with 403 `CSRF_INVALID`.\n\n**The game's token** (`gameToken`) is for a native client. `POST\n/sources/{source}/game/login` trades a username and password for an `accessToken` of 64\ncharacters, sent as `Authorization: Bearer <token>`. One token works for both sources. It\nis accepted **only on routes whose path has `/game/`**, where a cookie counts for nothing;\nthere is no refresh — when it ends the answer is 401 and the client signs in again. A write\non a `/game/` route must **not** send an `Origin` header.\n\n## Errors\n\nAn answer of 4xx or 5xx is JSON: `{\"code\": \"CHART_NOT_FOUND\", \"message\": \"…\", \"requestId\":\n\"…\"}`. Decide by `code`; `message` is for a person and is in Chinese. Each operation lists\nthe codes of its own; these can come from any of them:\n\n| Status | Code | When |\n|---|---|---|\n| 400 | `REQUEST_INVALID` | The body is not the JSON expected, names a field the route does not have, or is too large (64 KiB unless said otherwise) |\n| 400 | `QUERY_INVALID` | A query parameter is out of range, for example `page` outside 1–10000 |\n| 401 | `UNAUTHORIZED` | The route needs a player and the session or token is missing, ended or refused |\n| 403 | `ORIGIN_INVALID` | A write's `Origin` header is not what the route requires (see above) |\n| 403 | `CSRF_INVALID` | A session write without the session's `X-CSRF-Token` |\n| 404 | `NOT_FOUND` | No such route |\n| 404 | `SOURCE_NOT_FOUND` | `{source}` is not a song source |\n| 415 | `CONTENT_TYPE_INVALID` | A JSON body was not sent as `application/json` |\n| 429 | `RATE_LIMITED` | More than 40 writes a minute from one address |\n| 500 | `INTERNAL_ERROR` | The server failed |\n| 503 | `SERVICE_UNAVAILABLE` | The server could not reach something it needs; try again |\n| 503 | `SCORING_IN_PROGRESS` | The server is reading charts' scoring data after a release; `Retry-After` says when to try again |\n\n## Conventions\n\n- Bodies are JSON in UTF-8. Times are RFC 3339 in UTC.\n- A paged list answers `{\"items\": […], \"total\", \"page\", \"pageSize\"}`; `page` starts at 1.\n- Chart, dan, playlist and player IDs are 32 lowercase hexadecimal characters.\n- Answers are not to be cached (`Cache-Control: no-store`) and carry `X-Request-ID`, which\n  is the `requestId` of an error. To a known player every answer also carries\n  `X-Pending-Rewards`, the number of rewards they have not been shown.\n"
+    "description": "OurTaikoNet is the site and service behind OurTaiko: two song sources (`fanmade`, charts\nplayers upload, and `official`), players' scores and replays, dan courses, playlists, titles,\nnameplates, the 3D Don, and the routes the game (OurTaikoPlay) uses.\n\nThis document describes **version 2**, under `https://net.ourtaiko.org/api/v2`. Version 1\nexists only for released games and is not described.\n\n## Sources\n\nMost of the API belongs to a song source and is under `/sources/{source}/…`, with `{source}`\none of `fanmade` or `official` (`GET /sources` lists them). The two answer the same routes\nwith their own charts, scores and playlists. Everything else — players, dan courses, titles,\nnameplates, chats, announcements — is the whole site's and has no source in its path.\n\n## Files\n\nThe API never serves a chart's audio, a cover or an avatar itself, and never gives a full\naddress for one. A field whose name ends in `Path` (`songCoverPath`, `avatarPath`, …) is a\npath under the **distribution root**. Ask `GET /distribution/source` once for the root to\nread from (`baseUrl`, a mirror for visitors in mainland China) and join the two; if that\nfails, retry the same path on `canonicalBaseUrl`. A published file is never replaced in\nplace: a changed file has a new path, so files may be cached forever.\n\n## Reading without signing in\n\nEvery `GET` marked as needing no sign-in can be called by anyone. Only a few catalogs the\ngame and other sites show players with (titles, nameplates, the Don) answer with\n`Access-Control-Allow-Origin: *`; the rest of the API sends no CORS headers, so a page on\nanother site cannot read it from a browser. Call it from a server, a script or an app.\n\n## Signing in\n\nThere are two ways to be a player, and each works on its own set of routes.\n\n**The website's session** (`session`) is a cookie, `ourtaiko_net_session`, opened by sending\nthe browser to `GET /auth/sso/login`; the account center, Spark Account, signs the player in\nand sends the browser back. It lasts 7 days. A write (anything but `GET`/`HEAD`) with a\nsession must also:\n\n- send an `Origin` header equal to the site's own address, or it is refused with 403\n  `ORIGIN_INVALID` — in practice only the site's own pages can write with a session;\n- send the header `X-CSRF-Token` with the `csrfToken` that `GET /me` gives, or it is refused\n  with 403 `CSRF_INVALID`.\n\n**The game's token** (`gameToken`) is for a native client. The game signs the player in at\nthe account center, never here, and trades that for a token of this site there: `POST\n/api/v1/game/tokens` at the `issuer`, for the `service`, that `sso` in the catalog names\n(`GET /sources/{source}/game/catalog`). It is 64 characters, sent as `Authorization: Bearer\n<token>`. One token works for both sources. It is accepted **only on routes whose path has\n`/game/`**, where a cookie counts for nothing; there is no refresh — when it ends the\nanswer is 401 and the client trades again. A write on a `/game/` route must **not** send an\n`Origin` header.\n\n## Errors\n\nAn answer of 4xx or 5xx is JSON: `{\"code\": \"CHART_NOT_FOUND\", \"message\": \"…\", \"requestId\":\n\"…\"}`. Decide by `code`; `message` is for a person and is in Chinese. Each operation lists\nthe codes of its own; these can come from any of them:\n\n| Status | Code | When |\n|---|---|---|\n| 400 | `REQUEST_INVALID` | The body is not the JSON expected, names a field the route does not have, or is too large (64 KiB unless said otherwise) |\n| 400 | `QUERY_INVALID` | A query parameter is out of range, for example `page` outside 1–10000 |\n| 401 | `UNAUTHORIZED` | The route needs a player and the session or token is missing, ended or refused |\n| 403 | `ORIGIN_INVALID` | A write's `Origin` header is not what the route requires (see above) |\n| 403 | `CSRF_INVALID` | A session write without the session's `X-CSRF-Token` |\n| 404 | `NOT_FOUND` | No such route |\n| 404 | `SOURCE_NOT_FOUND` | `{source}` is not a song source |\n| 415 | `CONTENT_TYPE_INVALID` | A JSON body was not sent as `application/json` |\n| 429 | `RATE_LIMITED` | More than 40 writes a minute from one address |\n| 500 | `INTERNAL_ERROR` | The server failed |\n| 503 | `SERVICE_UNAVAILABLE` | The server could not reach something it needs; try again |\n| 503 | `SCORING_IN_PROGRESS` | The server is reading charts' scoring data after a release; `Retry-After` says when to try again |\n\n## Conventions\n\n- Bodies are JSON in UTF-8. Times are RFC 3339 in UTC.\n- A paged list answers `{\"items\": […], \"total\", \"page\", \"pageSize\"}`; `page` starts at 1.\n- Chart, dan, playlist and player IDs are 32 lowercase hexadecimal characters.\n- Answers are not to be cached (`Cache-Control: no-store`) and carry `X-Request-ID`, which\n  is the `requestId` of an error. To a known player every answer also carries\n  `X-Pending-Rewards`, the number of rewards they have not been shown.\n"
   },
   "servers": [
     {
@@ -134,7 +134,7 @@
       "gameToken": {
         "type": "http",
         "scheme": "bearer",
-        "description": "The `accessToken` of `POST /sources/{source}/game/login`, 64 characters. Accepted only\non routes whose path has `/game/`.\n"
+        "description": "The `accessToken` that the account center's `POST /api/v1/game/tokens` gives for this\nsite, 64 characters. Accepted only on routes whose path has `/game/`.\n"
       }
     },
     "parameters": {
@@ -8173,7 +8173,7 @@
           },
           "sso": {
             "$ref": "#/components/schemas/GameAccounts",
-            "description": "Where a game trades an OurTaiko account for a game token of this site without sending a password here (the account center's `POST /api/v1/game/tokens`). Absent on a server without an account center."
+            "description": "Where a game trades a Spark Account for a game token of this site (the account center's `POST /api/v1/game/tokens`). Absent on a server without an account center."
           },
           "tags": {
             "description": "The official tags, in the catalog's order; what the IDs in a chart's `tags` name.",
@@ -9231,48 +9231,6 @@
           "pageSize",
           "view",
           "sort"
-        ],
-        "type": "object"
-      },
-      "LoginGameInputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "password": {
-            "type": "string"
-          },
-          "username": {
-            "description": "The account's user name at the account center.",
-            "type": "string"
-          }
-        },
-        "required": [
-          "username",
-          "password"
-        ],
-        "type": "object"
-      },
-      "LoginGameResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "accessToken": {
-            "description": "The game token, 64 characters. Sent as `Authorization: Bearer <accessToken>` to `/game/` routes.",
-            "maxLength": 64,
-            "minLength": 64,
-            "type": "string"
-          },
-          "expiresIn": {
-            "description": "Seconds until the token ends, as the account center says.",
-            "format": "int64",
-            "type": "integer"
-          },
-          "user": {
-            "$ref": "#/components/schemas/AccountUser"
-          }
-        },
-        "required": [
-          "user",
-          "accessToken",
-          "expiresIn"
         ],
         "type": "object"
       },
@@ -22697,82 +22655,6 @@
         "summary": "Get a dan course by its code",
         "tags": [
           "Game"
-        ]
-      }
-    },
-    "/sources/{source}/game/login": {
-      "post": {
-        "description": "Trades an OurTaiko account's user name and password for a game token of this site. The\ntoken is then sent as `Authorization: Bearer <accessToken>` to every `/game/` route, of\neither source and of the site (`/game/sources`, `/game/rewards`, `/game/battle/…`): one\ntoken is good for all of them. It is the account center's game session; this API has no\nroute to refresh or revoke it. `expiresIn` says how long it lives; after that, or once the\naccount center withdraws it, `/game/` routes answer 401 `UNAUTHORIZED` and the game signs\nin again. A withdrawn token may still be accepted for up to 30 seconds.\n\nA game that would rather not send a password here trades the account for a token at the\naccount center itself: see `sso` in the catalog (`GET /sources/{source}/game/catalog`).\n\nLike every game request that is not a GET, it must be sent without an `Origin` header.",
-        "operationId": "loginGame",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LoginGameInputBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LoginGameResponse"
-                }
-              }
-            },
-            "description": "Signed in."
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            },
-            "description": "`LOGIN_INVALID` wrong user name or password"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            },
-            "description": "`RATE_LIMITED` too many attempts at the account center",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before trying again (600).",
-                "schema": {
-                  "type": "integer"
-                }
-              }
-            }
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            },
-            "description": "`LOGIN_UNAVAILABLE` this server has no account center"
-          }
-        },
-        "security": [],
-        "summary": "Sign a game in with a password",
-        "tags": [
-          "Game"
-        ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/Source"
-          }
         ]
       }
     },
